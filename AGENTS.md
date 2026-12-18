@@ -10,8 +10,8 @@ PR and issue templates. Link to them instead of duplicating them here.
 ## Writing style
 
 - Do not use em dashes anywhere: prose, code, comments, commit messages, or PR
-  text. Use a regular hyphen, "i.e."/"e.g.", or parentheses instead. Nothing
-  enforces this on Markdown outside `deno fmt` scope, so hold the line manually.
+  text. Use a regular hyphen, "i.e."/"e.g.", or parentheses instead. Neither
+  `deno fmt` nor `deno lint` checks for them, so hold the line manually.
 - Write self-explanatory code. Do not add comments that restate what the code
   does. Comment only to explain a non-obvious edge case or the reason behind a
   decision.
@@ -27,8 +27,9 @@ PR and issue templates. Link to them instead of duplicating them here.
   types for specific methods live in `src/typed-method-types/` and are listed in
   `methodsWithCustomTypes` in `src/typed-method-types/mod.ts`.
 - Use `import type` for type-only imports and keep explicit `.ts` extensions on
-  relative imports. External imports go through the import map in `deno.jsonc`
-  (`@std/assert`, `@std/testing/mock`, and so on).
+  relative imports. Add external dependencies to the import map in `deno.jsonc`
+  (`@std/assert`, `@std/testing/mock`, and so on). `src/deps.ts` is the one file
+  that imports a `jsr:` URL directly.
 
 ## Verifying changes
 
@@ -45,8 +46,11 @@ PR and issue templates. Link to them instead of duplicating them here.
 
 ## Test mechanics
 
-- Tests are co-located as `<name>_test.ts` and use `Deno.test`, grouping related
-  cases with `t.step`.
+- Name test files `<name>_test.ts` so `deno test` picks them up. Most sit next
+  to the file they test. Trigger tests live in
+  `src/typed-method-types/workflows/triggers/tests/`, with their fixtures.
+- Most tests use `Deno.test` and group related cases with `t.step`. A few use
+  `describe`/`it` from `@std/testing/bdd`. Match the file you are editing.
 - Stub HTTP calls with `stubFetch` from `testing/http.ts` and the `using`
   keyword, so the stub is restored at the end of the block. Spy and stub
   anything else with `@std/testing/mock`.
@@ -66,8 +70,8 @@ PR and issue templates. Link to them instead of duplicating them here.
 
 ## Commits and PRs
 
-- Commits and PR titles follow Conventional Commits (`feat:`, `fix:`, `chore:`,
-  `test:`, `docs:`).
+- Maintainers' commits and PR titles follow Conventional Commits (`feat:`,
+  `fix:`, `chore:`, `test:`, `docs:`).
 - Apply the appropriate `semver:major|minor|patch` label to each PR.
 - Open PRs using `.github/PULL_REQUEST_TEMPLATE.md`. For the full contribution
   and release process, see `.github/CONTRIBUTING.md` and
