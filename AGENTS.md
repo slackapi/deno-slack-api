@@ -49,8 +49,8 @@ PR and issue templates. Link to them instead of duplicating them here.
 - Name test files `<name>_test.ts` so `deno test` picks them up. Most sit next
   to the file they test. Trigger tests live in
   `src/typed-method-types/workflows/triggers/tests/`, with their fixtures.
-- Most tests use `Deno.test` and group related cases with `t.step`. A few use
-  `describe`/`it` from `@std/testing/bdd`. Match the file you are editing.
+- Tests use `Deno.test` and group related cases with `t.step`. Only
+  `testing/http_test.ts` uses `describe`/`it` from `@std/testing/bdd`.
 - Stub HTTP calls with `stubFetch` from `testing/http.ts` and the `using`
   keyword, so the stub is restored at the end of the block. Spy and stub
   anything else with `@std/testing/mock`.
