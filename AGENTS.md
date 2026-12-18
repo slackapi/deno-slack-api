@@ -21,7 +21,7 @@ PR and issue templates. Link to them instead of duplicating them here.
 ## Code conventions
 
 - `SlackAPI()` in `src/mod.ts` wraps a `BaseSlackAPIClient` in a proxy
-  (`src/api-proxy.ts`) so any `client.<group>.<method>()` call maps to an API
+  (`src/api-proxy.ts`) so a `client.<group>.<method>()` call maps to an API
   method name.
 - Generated method types live in `src/generated/method-types/`. Hand-written
   types for specific methods live in `src/typed-method-types/` and are listed in
@@ -62,6 +62,10 @@ PR and issue templates. Link to them instead of duplicating them here.
   the generator, then run `./scripts/generate` from the repo root (see
   `scripts/README.md`). It also regenerates
   `src/generated/method-types/api_method_types_test.ts`.
+- The proxy only wraps properties a function doesn't already have. A method
+  whose last name part is `apply`, `call`, or `bind` (like
+  `enterprise.auth.idpconfig.apply`) resolves to the `Function.prototype` method
+  instead of an API call. Use `client.apiCall("<method>", args)` for those.
 - Adding a method to `methodsWithCustomTypes` needs a `./scripts/generate` run,
   so the generated type for that method is removed.
 - The public API is the top-level exports of `src/mod.ts` and `src/types.ts`
